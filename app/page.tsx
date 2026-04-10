@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Product } from "@/lib/sheets";
 import ProductCard from "@/components/ProductCard";
 import Cart, { CartItem } from "@/components/Cart";
@@ -52,7 +54,35 @@ export default function Home() {
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8">
+    <div>
+      {/* Hero */}
+      <div className="relative h-72 md:h-96 w-full overflow-hidden">
+        <Image
+          src="/images/be_furcatas.png"
+          alt="Blue Eye Furcata"
+          fill
+          className="object-cover object-center"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-teal-900/80 to-transparent flex items-center">
+          <div className="px-8 md:px-16 max-w-xl">
+            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+              Stunning Blue Eye Furcatas
+            </h2>
+            <p className="text-teal-200 mt-3 text-lg">
+              Responsibly bred freshwater fish, shipped with care or available for local pickup by appointment.
+            </p>
+            <Link
+              href="/about"
+              className="inline-block mt-5 bg-white text-teal-800 font-semibold px-5 py-2 rounded-lg hover:bg-teal-50 transition-colors text-sm"
+            >
+              Learn about us
+            </Link>
+          </div>
+        </div>
+      </div>
+
+    <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
       <div className="flex-1">
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-gray-800">Shop Fish</h2>
@@ -108,6 +138,7 @@ export default function Home() {
           />
         </div>
       </div>
+    </div>
     </div>
   );
 }
